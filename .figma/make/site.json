@@ -1,0 +1,10 @@
+{
+  "description": "Showcase your skills and achievements with a modern portfolio website designed for Information Technology students, attracting recruiters and hiring managers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
