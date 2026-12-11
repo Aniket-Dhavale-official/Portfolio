@@ -5,7 +5,7 @@ import { DepthSurface } from "./DepthSurface";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 import ashajyotiImage from "../../imports/Ashajyoti_Project.png";
 import hackathonManagementImage from "../../imports/Hackathon_Management_System.png";
-import aiForBharatImage from "../../imports/AI_For_Bharat.png";
+import aiForBharatImage from "../../assets/postpilot-card.png";
 
 const projects = [
   {
@@ -25,7 +25,6 @@ const projects = [
     github: "https://github.com/Aniket-Dhavale-official",
     video: "https://youtu.be/6MIZS3_SSHU",
     image: ashajyotiImage,
-    imageFit: "contain",
   },
   {
     title: "PostPilot",
@@ -38,7 +37,6 @@ const projects = [
     solution: "Built a serverless workflow on AWS with DynamoDB and EventBridge to schedule and automatically publish Instagram posts.",
     outcome: "Built for AI for Bharat 2026, where the team was selected for the second round.",
     image: aiForBharatImage,
-    imageFit: "contain",
   },
   {
     title: "Hackathon Management System",
@@ -57,7 +55,6 @@ const projects = [
     github: "https://github.com/Aniket-Dhavale-official",
     video: "https://drive.google.com/file/d/1Y_wts0NlSiamhkMOUzm9eq6Kzf3IDmny/view?usp=sharing",
     image: hackathonManagementImage,
-    imageFit: "contain",
   },
   {
     title: "GrowKaro",
@@ -74,7 +71,7 @@ const projects = [
     outcome: "Presented at GITS Hackathon 2024. Recognized for innovative approach to student employment.",
     color: "#34d399",
     github: "https://github.com/Aniket-Dhavale-official",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=340&fit=crop&auto=format",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=450&fit=crop&auto=format",
   },
   {
     title: "Airline Reservation System",
@@ -91,7 +88,7 @@ const projects = [
     outcome: "Demonstrated strong fundamentals in Java OOP, RDBMS design, and desktop application development.",
     color: "#60a5fa",
     github: "https://github.com/Aniket-Dhavale-official",
-    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&h=340&fit=crop&auto=format",
+    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=450&fit=crop&auto=format",
   },
 ];
 
@@ -100,12 +97,12 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
     <DepthSurface surfaceClassName="rounded-xl shadow-[0_5px_0_#8ca2e2,0_14px_25px_#00002655] focus-within:shadow-[0_5px_0_#8ca2e2,0_0_0_2px_#e5ecfb,0_14px_25px_#00002655]">
     <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[inherit] bg-white text-ink">
       {/* Image */}
-      <div className="relative aspect-[2.15] overflow-hidden bg-pale">
+      <div className="relative aspect-video overflow-hidden bg-pale">
         {project.image ? <ImageWithFallback
           src={project.image}
           alt={project.title}
           loading="lazy"
-          className={`size-full transition-transform duration-300 motion-safe:group-hover:scale-[1.025] ${project.imageFit === "contain" ? "object-contain" : "object-cover"}`}
+          className="size-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.025]"
         /> : (
           <svg aria-hidden="true" viewBox="0 0 600 280" className="size-full bg-[#111d52]" preserveAspectRatio="xMidYMid slice">
             <path d="M0 70h600M0 140h600M0 210h600M150 0v280M300 0v280M450 0v280" stroke="#32457b" />
