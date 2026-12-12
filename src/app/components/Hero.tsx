@@ -1,8 +1,7 @@
-import { Github, Linkedin, Mail, Download, ArrowDown, Code2 } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowDown, Code2 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DepthSurface } from "./DepthSurface";
 import { currentCgpa, leetCodeUrl } from "../portfolio";
-import resumeUrl from "../../imports/Aniket_Dhavale_Resume.pdf?url";
 import portrait from "../../imports/Aniket_Dhavale_Portrait.jpg";
 
 export { portrait };
@@ -65,14 +64,6 @@ export function Hero() {
               >
                 <Mail size={15} />
                 Get In Touch
-              </a>
-              <a
-                href={resumeUrl}
-                download="Aniket_Dhavale_Resume.pdf"
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[#aac0e9] bg-white px-5 text-base font-extrabold text-action shadow-[0_3px_0_#d9e4f8] transition-[background-color,translate,box-shadow] hover:border-action hover:bg-pale motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-1 active:shadow-none"
-              >
-                <Download size={15} />
-                Resume
               </a>
             </div>
 
