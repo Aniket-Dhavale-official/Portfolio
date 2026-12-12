@@ -1,4 +1,4 @@
-import { Github, FolderCode, ArrowUpRight, Play } from "lucide-react";
+import { Github, FolderCode, ArrowUpRight, Play, ExternalLink, FileText } from "lucide-react";
 import { SectionHeading } from "./About";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { DepthSurface } from "./DepthSurface";
@@ -7,7 +7,26 @@ import ashajyotiImage from "../../imports/Ashajyoti_Project.png";
 import hackathonManagementImage from "../../imports/Hackathon_Management_System.png";
 import aiForBharatImage from "../../assets/postpilot-card.png";
 
-const projects = [
+interface Project {
+  title: string;
+  subtitle: string;
+  badge: string;
+  badgeColor: string;
+  description: string;
+  tags: string[];
+  challenge: string;
+  solution: string;
+  outcome: string;
+  color?: string;
+  github?: string;
+  video?: string;
+  prototype?: string;
+  docs?: string;
+  phaseDocs?: string;
+  image?: string;
+}
+
+const projects: Project[] = [
   {
     title: "Ashajyoti",
     subtitle: "Healthcare System for Rural India",
@@ -24,6 +43,7 @@ const projects = [
     color: "#f59e0b",
     github: "https://github.com/Aniket-Dhavale-official",
     video: "https://youtu.be/6MIZS3_SSHU",
+    prototype: "https://asha-jyoti-app.vercel.app/",
     image: ashajyotiImage,
   },
   {
@@ -55,6 +75,24 @@ const projects = [
     github: "https://github.com/Aniket-Dhavale-official",
     video: "https://drive.google.com/file/d/1Y_wts0NlSiamhkMOUzm9eq6Kzf3IDmny/view?usp=sharing",
     image: hackathonManagementImage,
+  },
+  {
+    title: "Chaotic Circuits",
+    subtitle: "Sensor Helper — Educational Electronics & IoT Toolkit",
+    badge: "⚡ Electronics & ML Suite",
+    badgeColor: "#38bdf8",
+    description:
+      "An educational electronics toolkit for planning, building, and troubleshooting sensor-based circuits — combining the Intelligent Electronics Assistant (Flask, Gemini Vision & TF-IDF RAG), CircuitForge (SVG schematic & breadboard generator), and an IoT Project Recommender (Streamlit & XGBoost).",
+    tags: ["Python", "Flask", "Streamlit", "SQLite", "XGBoost", "scikit-learn", "Gemini Vision", "TF-IDF RAG"],
+    challenge:
+      "Beginners building sensor-based IoT circuits struggle with component identification, voltage and polarity safety checks, pin allocation, and diagnosing circuit failures.",
+    solution:
+      "Built a three-app architecture: a Flask + SQLAlchemy assistant with Logistic Regression feasibility scoring, TF-IDF cosine-similarity local RAG, and Gemini Vision component scanning; CircuitForge for dependency resolution, pin validation, and SVG breadboard/schematic diagrams; and a Streamlit recommender powered by an XGBoost regressor trained on 28,512 balanced synthetic records.",
+    outcome:
+      "Delivers end-to-end circuit planning, beginner-friendly build steps, failure diagnosis, and downloadable JSON/SVG outputs verified with pytest and unittest suites.",
+    color: "#38bdf8",
+    docs: "https://drive.google.com/file/d/1IiPKzynea6ZOPXjeWqwQpJk1ytm43pMz/view?usp=sharing",
+    phaseDocs: "https://docs.google.com/document/d/1rf3xkqB0a2KDRRmQyBRV69WO74wQOaPMdyuBiGtLZHI/edit?usp=sharing",
   },
   {
     title: "GrowKaro",
@@ -92,7 +130,70 @@ const projects = [
   },
 ];
 
-function ProjectCard({ project }: { project: (typeof projects)[0] }) {
+function CircuitBlueprintSvg() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 640 360" className="size-full bg-[#0b153d]" preserveAspectRatio="xMidYMid slice">
+      {/* Subtle blueprint grid */}
+      <path
+        d="M0 60h640M0 120h640M0 180h640M0 240h640M0 300h640M80 0v360M160 0v360M240 0v360M320 0v360M400 0v360M480 0v360M560 0v360"
+        stroke="#22356f"
+        strokeWidth="1"
+      />
+      {/* PCB traces */}
+      <g fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M168 135h54l18 20h26" strokeOpacity="0.8" />
+        <path d="M168 205h48l24-25h26" strokeOpacity="0.8" />
+        <path d="M374 155h34l20-20h44" strokeOpacity="0.8" />
+        <path d="M374 180h98" strokeDasharray="6 6" stroke="#8faaff" />
+        <path d="M374 205h34l20 20h44" strokeOpacity="0.8" />
+      </g>
+      {/* Left sensor node */}
+      <g>
+        <rect x="76" y="110" width="92" height="120" rx="16" fill="#132259" stroke="#60a5fa" strokeWidth="2" />
+        <circle cx="122" cy="150" r="16" fill="#0b153d" stroke="#38bdf8" strokeWidth="2.5" />
+        <circle cx="122" cy="150" r="6" fill="#38bdf8" />
+        <path d="M98 188h14l6-10 8 20 8-20 6 10h14" fill="none" stroke="#ffe600" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="122" y="216" textAnchor="middle" fill="#cbd5f5" fontSize="11" fontWeight="700" fontFamily="sans-serif">
+          SENSORS
+        </text>
+      </g>
+      {/* Center microcontroller / CircuitForge core */}
+      <g>
+        <g stroke="#8faaff" strokeWidth="3" strokeLinecap="round">
+          <path d="M256 144h10M256 168h10M256 192h10M374 144h10M374 168h10M374 192h10" />
+          <path d="M294 106v10M320 106v10M346 106v10M294 220v10M320 220v10M346 220v10" />
+        </g>
+        <rect x="266" y="116" width="108" height="104" rx="18" fill="#182b6e" stroke="#8faaff" strokeWidth="2.5" />
+        <rect x="284" y="134" width="72" height="68" rx="10" fill="#0e1b4d" stroke="#38bdf8" strokeWidth="1.5" />
+        <circle cx="320" cy="160" r="10" fill="none" stroke="#ffe600" strokeWidth="2.5" />
+        <path d="M320 150v-6M320 176v-6M310 160h-6M336 160h-6" stroke="#ffe600" strokeWidth="2" strokeLinecap="round" />
+        <text x="320" y="191" textAnchor="middle" fill="#e5ecfb" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+          CIRCUITFORGE
+        </text>
+      </g>
+      {/* Right AI & ML outputs */}
+      <g>
+        <rect x="472" y="106" width="96" height="58" rx="12" fill="#132259" stroke="#a78bfa" strokeWidth="2" />
+        <text x="520" y="132" textAnchor="middle" fill="#e5ecfb" fontSize="11" fontWeight="700" fontFamily="sans-serif">
+          GEMINI VISION
+        </text>
+        <text x="520" y="149" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+          SCANNER + RAG
+        </text>
+
+        <rect x="472" y="176" width="96" height="58" rx="12" fill="#132259" stroke="#34d399" strokeWidth="2" />
+        <text x="520" y="202" textAnchor="middle" fill="#e5ecfb" fontSize="11" fontWeight="700" fontFamily="sans-serif">
+          XGBOOST ML
+        </text>
+        <text x="520" y="219" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700" fontFamily="sans-serif">
+          RECOMMENDER
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
   return (
     <DepthSurface surfaceClassName="rounded-xl shadow-[0_5px_0_#8ca2e2,0_14px_25px_#00002655] focus-within:shadow-[0_5px_0_#8ca2e2,0_0_0_2px_#e5ecfb,0_14px_25px_#00002655]">
     <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[inherit] bg-white text-ink">
@@ -104,21 +205,7 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
           loading="lazy"
           className="size-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.025]"
         /> : (
-          <svg aria-hidden="true" viewBox="0 0 600 280" className="size-full bg-[#111d52]" preserveAspectRatio="xMidYMid slice">
-            <path d="M0 70h600M0 140h600M0 210h600M150 0v280M300 0v280M450 0v280" stroke="#32457b" />
-            <path d="M196 140h52m104 0h52" stroke="#8faaff" strokeWidth="3" strokeDasharray="5 6" />
-            <g fill="#202f69" stroke="#8faaff" strokeWidth="2">
-              <rect x="96" y="90" width="100" height="100" rx="20" />
-              <rect x="248" y="90" width="104" height="100" rx="20" />
-              <rect x="404" y="90" width="100" height="100" rx="20" />
-            </g>
-            <g fill="none" stroke="#e5ecfb" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M129 118h34v44h-34zM136 129h20m-20 10h20m-20 10h12" />
-              <rect x="279" y="123" width="42" height="36" rx="5" />
-              <path d="M279 134h42m-31-16v9m20-9v9m-21 16h4m5 0h4m5 0h4m-22 7h4m5 0h4" />
-              <path d="m432 135 44-15-14 42-10-17-20-10zm20 10 24-25" />
-            </g>
-          </svg>
+          <CircuitBlueprintSvg />
         )}
         <div className="absolute bottom-3 left-4">
           <span className="inline-flex rounded bg-night px-2.5 py-1 text-xs font-bold text-white shadow-[0_4px_10px_#00012b70]" style={{ borderLeft: `3px solid ${project.badgeColor}` }}>
@@ -174,9 +261,76 @@ function ProjectCard({ project }: { project: (typeof projects)[0] }) {
                     <p className="text-base leading-relaxed text-copy">{text}</p>
                   </div>
                 ))}
+                {(project.prototype || project.docs || project.phaseDocs) && (
+                  <div className="flex flex-wrap gap-2.5 border-t border-[#dbe5f4] pt-3">
+                    {project.prototype && (
+                      <a
+                        href={project.prototype}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-teal px-3 text-sm font-extrabold text-white transition-colors hover:bg-[#065f7c]"
+                      >
+                        <ExternalLink size={14} aria-hidden="true" />
+                        Live Prototype
+                      </a>
+                    )}
+                    {project.docs && (
+                      <a
+                        href={project.docs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-action px-3 text-sm font-extrabold text-white transition-colors hover:bg-[#173ea8]"
+                      >
+                        <FileText size={14} aria-hidden="true" />
+                        Final Documentation
+                      </a>
+                    )}
+                    {project.phaseDocs && (
+                      <a
+                        href={project.phaseDocs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-[#b8cbee] px-3 text-sm font-extrabold text-action transition-colors hover:bg-pale"
+                      >
+                        <FileText size={14} aria-hidden="true" />
+                        Development Phases
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </DialogContent>
           </Dialog>
+          {project.prototype && <a
+            href={project.prototype}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.title} prototype`}
+            className="flex min-h-11 items-center gap-1.5 rounded-md bg-teal px-3 text-sm font-extrabold text-white transition-colors hover:bg-[#065f7c]"
+          >
+            <ExternalLink size={14} aria-hidden="true" />
+            Prototype
+          </a>}
+          {project.docs && <a
+            href={project.docs}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} documentation`}
+            className="flex min-h-11 items-center gap-1.5 rounded-md bg-action px-3 text-sm font-extrabold text-white transition-colors hover:bg-[#173ea8]"
+          >
+            <FileText size={14} aria-hidden="true" />
+            Docs
+          </a>}
+          {project.phaseDocs && <a
+            href={project.phaseDocs}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} development phases documentation`}
+            className="flex min-h-11 items-center gap-1.5 rounded-md bg-night px-3 text-sm font-extrabold text-white transition-colors hover:bg-action"
+          >
+            <FileText size={14} aria-hidden="true" />
+            Dev Phases
+          </a>}
           {project.video && <a
             href={project.video}
             target="_blank"

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import type { MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 
 const links = [
   { label: "Home", href: "#hero" },
@@ -56,8 +57,8 @@ export function Navbar() {
       }}
     >
       <div className="mx-auto flex h-[65px] max-w-[1216px] items-center justify-between gap-6 px-6 sm:px-10">
-        <a href="#hero" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center text-xl font-extrabold tracking-tight text-ink hover:text-action">
-          AD<span className="text-teal">_</span>
+        <a href="#hero" onClick={() => setOpen(false)} aria-label="Aniket Dhavale — Home" className="inline-flex min-h-11 items-center text-ink transition-colors hover:text-action">
+          <BrandLogo className="h-8 w-auto" />
         </a>
         <button
           ref={trigger}

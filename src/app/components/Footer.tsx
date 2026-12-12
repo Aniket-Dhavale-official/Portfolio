@@ -1,14 +1,13 @@
 import { Github, Linkedin, Mail } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   return (
     <footer className="bg-night text-white">
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <div className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <p className="font-display text-xl font-bold">
-            AD_
-          </p>
+        <div className="space-y-2">
+          <BrandLogo variant="gold" className="h-9 w-auto" />
           <p className="text-sm text-[#d9e2f4]">
             Aniket Dhavale · IT Engineering Student · Mumbai
           </p>
